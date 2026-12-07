@@ -26,6 +26,8 @@ The dashboard re-plans every 1.5 seconds and can be paused.
 | **Simulation (synthetic)**, default | Randomly generated iceberg clusters | Drift Velocity slider |
 | **Live Satellite (CNN + LSTM)** | U-Net run on the bundled real SAR tiles (`sar_tile_*.npy`) | LSTM, fed a simulated wind/current stream |
 
+The ten bundled live-mode tiles are the ones with the most iceberg coverage in the dataset, and they come from the dataset the U-Net was trained on. Icebergs fill a large part of each tile, so at the default safety buffer of 1 the planner often reports "Route Blocked". Set the buffer to 0 to see routes on most tiles.
+
 ## Quick start
 
 Developed and tested on Python 3.14.4. Other versions are untested. No GPU is needed.
@@ -36,7 +38,7 @@ cd cryonav3.0
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app_2.py
+streamlit run cryonav.py
 ```
 
 Open the local URL that Streamlit prints. The trained weights (`unet_iceberg.pt`, `lstm_drift.pt`, `lstm_norm.npz`) and ten sample SAR tiles are included, so the app runs without downloading anything. Run all commands from the repo folder.
@@ -79,7 +81,7 @@ python make_sar_tiles.py             # regenerates the sample tiles (sar_tile_0.
 
 | File | Purpose |
 |---|---|
-| `app_2.py` | Streamlit dashboard: hazard field, safety buffer, A* planner, rendering |
+| `cryonav.py` | Streamlit dashboard: hazard field, safety buffer, A* planner, rendering |
 | `cryonav_models.py` | Model definitions and inference helpers used by the app |
 | `build_dataset.py` | Loads and pairs the Zenodo tiles with their labels, makes the train/test split |
 | `cnn_iceberg_segmentation.py` | U-Net training script |
@@ -93,7 +95,7 @@ python make_sar_tiles.py             # regenerates the sample tiles (sar_tile_0.
 
 The U-Net training script reports a mean per-tile Dice of roughly 0.85 on its held-out split (see `outputs/cnn_training_curve.png`). **Treat that number with caution:** most tiles in the dataset contain no icebergs, and an empty prediction on an empty tile scores a perfect 1.0. It is not a measure of how well icebergs are found.
 
-
+The LSTM reaches a test MSE of about 0.027 on its simulated drift data (see `outputs/lstm_training_curve.png` and `outputs/lstm_drift_path.png`). That only shows it learned the simulator's rule, not that it predicts real iceberg drift.
 
 ## Limitations
 
@@ -106,7 +108,7 @@ The U-Net training script reports a mean per-tile Dice of roughly 0.85 on its he
 
 ## Background
 
-This was my first full Python project. Most of the code was written with help from free AI models (Anthropic and DeepSeek).
+This was my first full Python project. Most of the code was written with help from free AI models (Anthropic and DeepSeek). 
 
 ## Credits and licence
 Sentinel-1 data: Copernicus / ESA. Annotated dataset: Li, Bai & Geng (CC BY 4.0).
