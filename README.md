@@ -6,7 +6,6 @@ A U-Net segments icebergs in SAR tiles, an LSTM estimates how they will drift, a
 
 Built by **Team CodeCrew** for the Smart India Hackathon (SIH) 2026 internal round at Bennett University (problem statement 26059), in a 24-hour window. This is a hackathon prototype, not a navigation tool.
 
-![CryoNav dashboard](assets/demo.png)
 
 ## What it does
 

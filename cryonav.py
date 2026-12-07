@@ -129,7 +129,7 @@ else:
     sar_tile_for_ui= sar_tile
     ice_mask_full = cn.segment_sar_tile(unet, sar_tile)
 
-
+    dynamic_grid = cn.mask_to_grid(ice_mask_full, GRID_ROWS, GRID_COLS)
     # LSTM drift from a rolling wind/current buffer
     if "wind_current_buffer" not in st.session_state or \
        st.session_state["wind_current_buffer"].shape[0] < 24:
