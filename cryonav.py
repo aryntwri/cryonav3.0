@@ -129,19 +129,6 @@ else:
     sar_tile_for_ui= sar_tile
     ice_mask_full = cn.segment_sar_tile(unet, sar_tile)
 
-    # temporary debug — remove after diagnosing
-    import torch
-    with torch.no_grad():
-        t = torch.from_numpy(sar_tile[None, None]).float()
-        logits = unet(t)
-        prob = torch.sigmoid(logits)[0, 0].numpy()
-    st.sidebar.caption(
-        f"prob min/max/mean: {prob.min():.3f} / {prob.max():.3f} / {prob.mean():.3f}  "
-        f"pixels >0.5: {(prob > 0.5).sum()}  >0.3: {(prob > 0.3).sum()}"
-)
-
-    st.sidebar.caption(f"tile mean: {sar_tile.mean():.3f}  |  mask px: {int(ice_mask_full.sum())}")
-    dynamic_grid = cn.mask_to_grid(ice_mask_full, GRID_ROWS, GRID_COLS)
 
     # LSTM drift from a rolling wind/current buffer
     if "wind_current_buffer" not in st.session_state or \

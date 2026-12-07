@@ -1,0 +1,6 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+zenodo_data/
+.DS_Store
